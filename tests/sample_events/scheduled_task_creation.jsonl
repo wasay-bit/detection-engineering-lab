@@ -1,6 +1,11 @@
-{"expect": true, "note": "a user creates a scheduled task", "event": {"EventID": 4698, "SubjectUserName": "alice", "TaskName": "\\Updater"}}
-{"expect": true, "note": "a service account creates a task", "event": {"EventID": 4698, "SubjectUserName": "svc_backup", "TaskName": "\\Nightly"}}
-{"expect": true, "note": "EventID stored as text still matches", "event": {"EventID": "4698", "SubjectUserName": "bob"}}
-{"expect": true, "note": "no user name recorded: the rule still alerts", "event": {"EventID": 4698}}
-{"expect": false, "note": "machine account (name ends in $) is filtered out", "event": {"EventID": 4698, "SubjectUserName": "WORKSTATION01$", "TaskName": "\\Vendor"}}
-{"expect": false, "note": "a logon event, not task creation", "event": {"EventID": 4624, "SubjectUserName": "alice"}}
+{"expect": true, "note": "a user creates a scheduled task", "event": {"EventID": 4698, "SubjectUserName": "alice.reyes", "TaskName": "\\Updater", "Computer": "WS-0142"}}
+{"expect": true, "note": "a service account creates a task", "event": {"EventID": 4698, "SubjectUserName": "svc_backup", "TaskName": "\\Nightly", "Computer": "SRV-0021"}}
+{"expect": true, "note": "EventID stored as text still matches", "event": {"EventID": "4698", "SubjectUserName": "bob.nakamura", "Computer": "WS-0088"}}
+{"expect": true, "note": "no user name recorded: the rule still alerts, because the filter cannot match", "event": {"EventID": 4698, "TaskName": "\\Unknown", "Computer": "WS-0311"}}
+{"expect": true, "note": "domain-qualified user name is still a person, so it alerts", "event": {"EventID": 4698, "SubjectUserName": "CORP\\carol.diaz", "TaskName": "\\Month-End", "Computer": "WS-0050"}}
+{"expect": true, "note": "an installer creating a task. This is a real false positive the rule will raise.", "event": {"EventID": 4698, "SubjectUserName": "CORP\\luis.ortega", "TaskName": "\\Microsoft\\Office\\OfficeTelemetry", "Computer": "WS-0097"}}
+{"expect": false, "note": "machine account (name ends in $) is filtered out", "event": {"EventID": 4698, "SubjectUserName": "WORKSTATION01$", "TaskName": "\\Vendor", "Computer": "WS-0104"}}
+{"expect": false, "note": "domain-qualified machine account is filtered too, because the name still ends in $", "event": {"EventID": 4698, "SubjectUserName": "CORP\\SRV-0021$", "TaskName": "\\Maintenance", "Computer": "SRV-0021"}}
+{"expect": false, "note": "a logon event, not task creation", "event": {"EventID": 4624, "SubjectUserName": "alice.reyes", "Computer": "WS-0142"}}
+{"expect": false, "note": "4699 is a task being deleted, not created", "event": {"EventID": 4699, "SubjectUserName": "CORP\\dave.osei", "TaskName": "\\Old", "Computer": "WS-0233"}}
+{"expect": false, "note": "4702 is a task being updated, not created", "event": {"EventID": 4702, "SubjectUserName": "CORP\\dave.osei", "TaskName": "\\Nightly", "Computer": "WS-0233"}}

@@ -1,0 +1,50 @@
+# Sigma rule: detects an Office application starting a shell or script host.
+#
+# A document that runs a macro usually has to start a program to do anything
+# useful. Word, Excel, Outlook and PowerPoint do not normally start PowerShell,
+# cmd or a script host, so the combination is a strong signal of a malicious
+# document. It is also the classic false-positive source on machines that run
+# add-ins or reporting macros, which is why the level is medium rather than high.
+title: Office Application Spawns Shell or Script Host
+id: 0a1b2c3d-3333-4a6e-9f00-000000000003 # unique id for this rule
+status: experimental # not yet tested in a real environment
+
+description: Detects a Microsoft Office process starting PowerShell, cmd, wscript, cscript or mshta, which suggests a malicious document.
+author: practice project (AI-generated)
+date: 2026-11-24
+
+logsource:
+  category: process_creation # Sysmon process-creation events
+  product: windows
+
+detection:
+  # The parent process is an Office application.
+  selection_parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+      - '\outlook.exe'
+
+  # The child process is a shell or a script host.
+  selection_child:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cmd.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+
+  # Alert only when an Office parent started one of those children.
+  condition: selection_parent and selection_child
+
+falsepositives:
+  - Office add-ins or reporting macros that call a script on purpose
+  - Document management systems that open a file through cmd
+level: medium # how urgent a match is, for triage
+tags:
+  - attack.execution
+  - attack.defense_evasion
+  - attack.t1059.001
+  - attack.t1204.002

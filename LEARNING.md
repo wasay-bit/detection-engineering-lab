@@ -48,6 +48,6 @@ The tests don't run the rules against logs. They check that each rule file has t
 
 ## Exercises
 
-- Write a third rule for a technique you choose, plus its ATT&CK tag and a row in `attack_mapping.md`.
+- Write a fourth rule for a technique you choose, plus its ATT&CK tag, a row in `attack_mapping.md`, and a sample file with both should-fire and should-not-fire events.
 - Add a test that checks each rule's `id` is a valid UUID.
 - Think about how you'd tune the PowerShell rule to reduce false positives without missing real attacks.
